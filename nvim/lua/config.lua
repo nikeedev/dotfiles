@@ -145,7 +145,6 @@ vim.diagnostic.config({
     },
 })
 
-
 --- Completion framework
 
 --Set completeopt to have a better completion experience
@@ -259,14 +258,26 @@ require'nvim-treesitter.configs'.setup {
 
 -- New treesitter config
 
---[[
+
 
 local nvim_treesitter = require("nvim-treesitter")
+--[[
+nvim_treesitter.compilers = { "gcc" }
 
 if vim.loop.os_uname().sysname == "Windows_NT" then
-    require("nvim-treesitter.install").compilers = { "gcc" }
+    nvim_treesitter.configure_compiler_args = function(compiler)
+    if compiler == "gcc" then
+      return {
+        "-O2",
+        "-Wall",
+        "-m64", -- Forces 64-bit compilation
+        "-shared",
+        "-fPIC",
+      }
+    end
+  end
 end
-
+--]]
 
 nvim_treesitter.install({
   "vimdoc",
