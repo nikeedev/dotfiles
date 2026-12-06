@@ -25,7 +25,7 @@ set $filemanager nautilus
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/nikee/wallpaper.jpg fill
+output * bg /home/nikee/wallpaper.png fill
 #
 # Example configuration:
 #
@@ -247,12 +247,12 @@ bar {
 }
 
 ## Old
-# client.focused #67a0de #67a0de #325878
-# client.unfocused #325878 #325878 #67a0de
+# client.focused #6785cc #6785cc #2a303f
+# client.unfocused #2a303f #2a303f #6785cc 
 
 ## New
-client.focused #6785cc #6785cc #2a303f
-client.unfocused #2a303f #2a303f #6785cc 
+client.focused #235bd9 #235bd9 #ffffff
+client.unfocused #7b99e1 #7b99e1 #ffffff
 
 
 font pango:JetBrains Mono Nerd Mono 11
