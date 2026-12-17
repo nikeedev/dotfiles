@@ -28,6 +28,6 @@ echo fuzzel
 ln -sf $HOME/dotfiles/fuzzel/ $HOME/.config/fuzzel
 
 echo wallpaper
-ln -sf $HOME/dotfiles/wallpaper.png $HOME/wallpaper.png
+ln -sf $HOME/dotfiles/wallpaper.jpg $HOME/wallpaper.jpg
 
 echo done 
