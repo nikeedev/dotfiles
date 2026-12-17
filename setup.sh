@@ -7,6 +7,7 @@ if [ ! -d "$HOME/.config/fish" ]; then
     mkdir $HOME/.config/fish
 fi
 
+echo fish config
 ln -sf $HOME/dotfiles/config.fish $HOME/.config/fish/
 
 echo neovim config
