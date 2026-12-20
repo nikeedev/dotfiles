@@ -8,11 +8,6 @@
 #
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
-# Home row direction keys, like vim
-set $left h
-set $down j
-set $up k
-set $right l
 # Your preferred terminal emulator
 set $term alacritty
 # Your preferred application launcher
@@ -36,10 +31,10 @@ output * bg /home/nikee/wallpaper.jpg fill
 #
 # Example configuration:
 #
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#          before-sleep 'swaylock -f -c 000000'
+exec swayidle -w \
+     timeout 300 'swaylock -f -c 000000' \
+     timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+     before-sleep 'swaylock -f -c 000000'
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
@@ -109,28 +104,19 @@ floating_modifier $mod normal
 # Reload the configuration file
 bindsym $mod+Shift+c reload
 
+bindsym $mod+Shift+l exec swaylock -f -c 000000
+
 # Exit sway (logs you out of your Wayland session)
 bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
 # Moving around:
 #
-# Move your focus around
-bindsym $mod+$left focus left
-bindsym $mod+$down focus down
-bindsym $mod+$up focus up
-bindsym $mod+$right focus right
-# Or use $mod+[up|down|left|right]
+
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
 bindsym $mod+Right focus right
 
-# Move the focused window with the same, but add Shift
-bindsym $mod+Shift+$left move left
-bindsym $mod+Shift+$down move down
-bindsym $mod+Shift+$up move up
-bindsym $mod+Shift+$right move right
-# Ditto, with arrow keys
 bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
@@ -207,12 +193,6 @@ mode "resize" {
 # right will grow the containers width
 # up will shrink the containers height
 # down will grow the containers height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
-
-# Ditto, with arrow keys
     bindsym Left resize shrink width 10px
     bindsym Down resize grow height 10px
     bindsym Up resize shrink height 10px
@@ -253,11 +233,11 @@ mode "monitors" {
     # In monitors mode navigate between monitors same as you would normally in
     # sway between containers/workspaces, except no up/down and no $mod key.
 
-    bindsym $left focus output left
-    bindsym $right focus output right
+    bindsym Left focus output left
+    bindsym Right focus output right
 
-    bindsym Shift+$left exec qkdisplays move left
-    bindsym Shift+$right exec qkdisplays move right
+    bindsym Shift+Left exec qkdisplays move left
+    bindsym Shift+Right exec qkdisplays move right
 
     bindsym 1 exec qkdisplays --autosave focus 1
     bindsym 2 exec qkdisplays --autosave focus 2
@@ -306,5 +286,7 @@ exec_always sh -c 'sleep 2 && qkdisplays restore'
 bindsym $mod+Shift+m exec qkdisplays show; mode "monitors"
 
 font pango:JetBrains Mono Nerd Mono 11
+
+xwayland enable
 
 include /etc/sway/config.d/*
