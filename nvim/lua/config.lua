@@ -9,7 +9,7 @@ require("mason").setup {
 }
 
 require("mason-lspconfig").setup {
-    ensure_installed = { 'clangd', 'rust_analyzer', "svelte" }
+    ensure_installed = { 'clangd' }
 }
 
 vim.cmd [[
@@ -37,8 +37,6 @@ vim.cmd [[
     set wrap
     set laststatus=2
     au BufRead,BufNewFile *.rain set filetype=rain
-    au BufRead,BufNewFile *.svelte set filetype=html
-    au BufRead,BufNewFile *.svx set filetype=markdown
 ]]
 
 vim.g.loaded_netrw       = 1
@@ -300,8 +298,7 @@ nvim_treesitter.install({
   "tsx",
   "css",
   "glsl",
-  "html",
-  "jsonc",
+  "html", 
   "markdown_inline",
 })
 

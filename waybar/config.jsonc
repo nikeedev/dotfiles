@@ -28,8 +28,9 @@
         "battery",
 //      "battery#bat2",
         "clock",
-        "tray"
-        //"custom/power"
+        "tray",
+        //"custom/power",
+        "sway/language"
     ],
     // Modules configuration
     // "sway/workspaces": {
@@ -68,7 +69,7 @@
         "tooltip-format": "{app}: {title}"
     },
     "sway/language": {
-        "format": "kbd_layout: {}"
+        "format": "{}"
     },
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",

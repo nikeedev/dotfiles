@@ -44,7 +44,7 @@ require("lazy").setup({
         config = function()
             require("tree-sitter-manager").setup({
                 
-                ensure_installed = { "vimdoc", "javascript", "typescript", "c", "cpp", "fish", "http", "hurl", "lua", "rust", "toml", "vim", "json", "make", "markdown", "bash", "yaml", "tsx", "css", "glsl", "html", "svelte", "go", },
+                ensure_installed = { "vimdoc", "javascript", "typescript", "c", "cpp", "fish", "http", "hurl", "lua", "rust", "toml", "vim", "json", "make", "markdown", "bash", "yaml", "tsx", "css", "glsl", "html", "go", },
                 
                 sync_install = true,
 

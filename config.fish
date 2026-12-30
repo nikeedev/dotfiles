@@ -6,8 +6,9 @@ alias sober="flatpak run org.vinegarhq.Sober"
 
 alias get_loc="echo lat, long, alt: 59.46279 5.57334, 72";
 
-fish_add_path /home/nikee/dev/weather/target/release/
-fish_add_path /home/nikee/dev/giter/target/release/
+fish_add_path /home/nikee/dev/weather/target/release/weather
+fish_add_path /home/nikee/dev/giter/target/release/giter
+fish_add_path /home/nikee/dev/todo.c/todo
 
 alias taras=/home/nikee/dev/taras/taras
 
